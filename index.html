@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叶敏妍 YEEMY · UX/UI Portfolio</title>
+<style>
+:root{font-family:Arial,"PingFang SC",sans-serif;color:#141414;background:#f3f2ef;--paper:#f3f2ef;--dark:#1a1a1c;--pink:#e36ba4;--ease:cubic-bezier(.22,.75,.24,1)}
+*{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}
+button,a{-webkit-tap-highlight-color:transparent} button{font:inherit;cursor:pointer;color:inherit;border:0;background:none} a{color:inherit;text-decoration:none} button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:4px} img{display:block;width:100%;object-fit:cover}
+h1,h2,h3,p{margin:0} .wrap{width:min(79%,1300px);margin:auto}.eyebrow{font:11px monospace;letter-spacing:.07em;opacity:.55}.heading{font-size:clamp(24px,2.2vw,40px);margin:14px 0 32px}
+.brand-row{color:#a3a0a4;font-weight:700}
+.archive,.experience{min-height:100vh;padding:29px 6% 110px;animation:arrive .55s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(10px);filter:blur(5px)}}
+.archive-header{display:flex;justify-content:space-between;align-items:end;gap:15px;padding-bottom:17px;border-bottom:1px solid #dedbd7}.archive-header h1{font-size:clamp(35px,4.5vw,75px);letter-spacing:-.08em}.archive-header p{text-align:right;color:#555}.archive-header small{display:block;margin-top:7px;font-size:11px}.archive-layout{display:grid;grid-template-columns:26% 74%}.filters{border-right:1px solid #e0ddda}.filters-inner{position:sticky;top:90px;padding:54px 12px 12px}.filters button{display:block;margin-bottom:4px;background:#e4e2de;padding:.44em .65em;border-radius:3px;font-size:12px}.filters button[aria-pressed=true]{background:#181819;color:#fff}.filters small{margin-left:7px;opacity:.65}
+.catalog{padding-left:4%}.catalog-meta{display:flex;justify-content:space-between;padding:10px 0 19px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.75vw,28px)}.card{display:block;width:100%;text-align:left;background:#fbfbf9;border-radius:6px;padding:0;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px #0002}.card-thumb{display:block;overflow:hidden}.card img{aspect-ratio:1.44;transition:transform .45s var(--ease)}.card:hover img{transform:scale(1.05)}.card-copy{display:block;padding:12px}.card b{display:block;font-size:clamp(12px,1.3vw,23px)}.card small{display:block;color:#686764;margin-top:5px;font-size:10px}.card-foot{margin-top:10px;padding-top:7px;border-top:1px solid #edebe8;display:flex;justify-content:space-between;align-items:center;color:#666;font-size:10px}.arrow{display:grid;place-items:center;width:21px;height:21px;background:#edecea;border-radius:4px;color:#333}.card:hover .arrow{background:#191919;color:#fff}
+.viewer{position:fixed;inset:0;z-index:20;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:none;background:transparent;color:white;padding:0;overflow:hidden}.viewer::backdrop{background:#121214d9;animation:shade .33s var(--ease)}@keyframes shade{from{opacity:0}}
+.viewer-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;animation:enter .38s var(--ease)}@keyframes enter{from{opacity:0;transform:translateY(25px) scale(.986)}}
+.viewer-close{position:absolute;right:3%;top:24px;z-index:1;border:1px solid #ffffff36;background:#232325a0;width:38px;height:38px;border-radius:7px;font-size:24px}.viewer-close:hover{background:#49494c}
+.viewer-layout{margin-inline:auto}.pdf-paper{width:100%;background:#fff;box-shadow:0 7px 30px #0005}
+@media(max-width:680px){.filters{border:0;position:sticky;top:54px;z-index:2;background:var(--paper)}.filters-inner{display:flex;gap:4px;overflow:auto}.filters button{flex:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-header small{display:none}.viewer-layout{display:block;transform:none;width:84%;margin-top:60px}.viewer-close{top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.archive{--archive-unit:clamp(1px,.1vw,1.65px);padding:calc(25 * var(--archive-unit)) 8% 110px 6%;background:#f4f3f1}
+.archive-header{padding-bottom:calc(12 * var(--archive-unit));border-color:#17171712}
+.archive-header .eyebrow,.catalog-meta,.filter-meta{font-size:calc(6 * var(--archive-unit));letter-spacing:.09em}
+.archive-header h1{margin-top:calc(5 * var(--archive-unit));font-size:calc(28 * var(--archive-unit));line-height:1;letter-spacing:-.075em}
+.archive-header p{font-size:calc(12 * var(--archive-unit));color:#333}
+.archive-header small{font-size:calc(8 * var(--archive-unit));color:#62615e}
+.archive-layout{grid-template-columns:27% minmax(0,1fr)}
+.filters{border-color:#17171712}
+.filter-meta,.catalog-meta{height:calc(22 * var(--archive-unit));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17171714;padding:0 calc(14 * var(--archive-unit));color:#6a6965;opacity:1}
+.filters-inner{top:calc(104 * var(--archive-unit));padding:calc(18 * var(--archive-unit)) calc(15 * var(--archive-unit))}
+.filters button{display:flex;align-items:center;justify-content:space-between;gap:calc(6 * var(--archive-unit));min-height:calc(19 * var(--archive-unit));margin-bottom:3px;background:#e7e5e1;border-radius:2px;padding:.35em .64em;font-size:clamp(9px,.88vw,15px)}
+.filters button:hover{background:#d7d4cf}.filters button[aria-pressed=true]{background:#181819}
+.filters small{font: .64em monospace;margin-left:0}
+.catalog{padding-left:0}.catalog-meta{padding:0 0 0 4.6%}
+.cards{padding:calc(20 * var(--archive-unit)) 0 0 4.6%;gap:calc(18 * var(--archive-unit))}
+.card{display:flex;flex-direction:column;background:#faf9f7;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffffaa}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #00000012}
+.card-thumb{width:100%;border-radius:5px}.card-copy{width:100%;min-width:0;padding:calc(10 * var(--archive-unit)) calc(12 * var(--archive-unit)) calc(7 * var(--archive-unit))}
+.card b{font-size:clamp(12px,1.25vw,20px);letter-spacing:-.025em}.card small{font-size:clamp(9px,.78vw,13px);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-foot{margin-top:calc(8 * var(--archive-unit));padding-top:calc(5 * var(--archive-unit));border-color:#1818180a;font-size:clamp(9px,.68vw,12px)}
+.card-tags{display:flex;align-items:center;gap:.4em}.card-tags span{padding:.16em .34em;background:#ecebe7;border-radius:2px}.card-tags span + span{background:transparent}
+.arrow{width:calc(16 * var(--archive-unit));height:calc(16 * var(--archive-unit));border-radius:3px}
+.brand-strip{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#5e555b transparent;cursor:grab;touch-action:pan-x pan-y}
+.brand-strip.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.brand-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 6);justify-content:start;gap:0;margin:0;min-height:62px}
+.brand-row span{display:grid;place-items:center;min-width:100px;padding:12px;scroll-snap-align:start;white-space:nowrap}
+.brand-strip{margin-top:24px}.brand-strip:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+@media(max-width:680px){.archive{padding:25px 5% 95px}.archive-header h1{font-size:34px}.archive-layout{display:block}.filter-meta{display:none}.filters{border-bottom:1px solid #17171714}.filters-inner{padding:8px 0}.catalog-meta,.cards{padding-left:0}.cards{padding-top:12px;gap:12px}}
+.pdf-paper{aspect-ratio:auto}.pdf-paper img{width:100%;height:auto;object-fit:contain}
+.viewer.resume-mode .viewer-layout{display:block;width:min(88%,1120px);transform:none;margin-top:65px}
+.archive{animation:none}
+.archive .card-thumb{background:#1a1a1c}
+.archive.entering .card-thumb img{animation:cover-in 220ms var(--ease) both}
+.archive.entering .card:nth-child(2) img{animation-delay:45ms}
+.archive.entering .card:nth-child(3) img{animation-delay:90ms}
+.archive.entering .card:nth-child(4) img{animation-delay:135ms}
+@keyframes cover-in{from{opacity:0;filter:blur(7px)}}
+.viewer::backdrop{animation:shade 190ms ease-out both}
+.viewer-scroll{animation:none}
+.viewer[open] .viewer-close{animation:reveal-detail 210ms ease-out both}
+.viewer[open] .pdf-paper{animation:reveal-detail 240ms 45ms ease-out both}
+.viewer[open] .pdf-paper img:first-child{animation:reveal-detail 180ms 115ms ease-out both}
+.viewer.closing::backdrop{animation:shade 190ms ease-in reverse both}
+.viewer.closing .viewer-scroll,.viewer.closing .viewer-close{animation:reveal-detail 160ms ease-in reverse both}
+@keyframes reveal-detail{from{opacity:0}}
+</style>
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<header class="portfolio-nav">
+  <a class="portfolio-logo" href="#home" data-route="home" aria-label="YEEMY 首页"><img src="assets/figma-refresh/logo.svg" alt=""><img class="portfolio-logo-dark" src="assets/figma-refresh/logo-dark.svg" alt=""></a>
+  <nav aria-label="主导航">
+    <a href="#home" data-route="home">首页</a><a href="#about" data-route="about">关于我</a><a href="#featured" data-route="featured">项目</a><a href="#contact" data-route="contact">联系</a>
+  </nav>
+  <div class="nav-actions"><button class="portfolio-pill" id="resume-open">UX/UI Designer</button><span class="portfolio-pill filled">2026</span></div>
+</header>
+<main id="home">
+  <section class="portfolio-hero" id="top">
+    <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 data-reveal><span>Portfolio</span> <span class="hero-mark" aria-hidden="true"></span> <span>Design by</span></h1>
+    <div class="hero-keys" aria-hidden="true"><img class="hero-key-group" src="assets/figma-refresh/key-group.png" alt="" fetchpriority="high"><span class="hero-key-right"><img src="assets/figma-refresh/key-right.png" alt=""></span></div>
+    <button id="identity" class="hero-word" aria-label="切换欢迎文字">welcome</button>
+    <p>叶敏妍 · UX/UI Designer</p>
+  </section>
+  <section class="portfolio-manifesto" aria-label="Passion, Determination, Exploration">
+    <div class="manifesto-stage">
+      <img class="manifesto-lines" src="assets/figma-refresh/values-lines.svg" alt="">
+      <img class="manifesto-dashes" src="assets/figma-refresh/values-dashes.svg" alt="">
+      <img class="manifesto-points" src="assets/figma-refresh/values-points.svg" alt="">
+      <div class="manifesto-words" data-stagger><p data-reveal>Passion</p><p data-reveal>Determination</p><p data-reveal>Exploration</p></div>
+    </div>
+  </section>
+  <div class="portfolio-brands" aria-hidden="true">
+    <div class="portfolio-brand-track"><div><img src="assets/figma-refresh/ticker-1.svg" alt=""><img src="assets/figma-refresh/ticker-2.png" alt=""><img src="assets/figma-refresh/ticker-3.png" alt=""><img src="assets/figma-refresh/ticker-4.png" alt=""><img src="assets/figma-refresh/ticker-5.png" alt=""></div><div><img src="assets/figma-refresh/ticker-1.svg" alt=""><img src="assets/figma-refresh/ticker-2.png" alt=""><img src="assets/figma-refresh/ticker-3.png" alt=""><img src="assets/figma-refresh/ticker-4.png" alt=""><img src="assets/figma-refresh/ticker-5.png" alt=""></div></div>
+  </div>
+  <section class="portfolio-about" id="about">
+    <header class="portfolio-wrap about-header" data-stagger>
+      <p class="section-label green-label" data-reveal>[ 01 / about me ]</p>
+      <h2 class="section-heading" data-reveal>Hello! I'm Minyan Ye.</h2>
+      <div class="about-actions" data-reveal>
+        <a class="portfolio-pill green-pill" href="assets/portfolio/2.jpg" download="叶敏妍-简历.jpg">下载完整简历</a>
+        <a class="portfolio-pill white-pill" href="#contact" data-route="contact">联系我 <img src="assets/figma-refresh/about-arrow.svg" alt=""></a>
+      </div>
+    </header>
+    <div class="portfolio-wrap about-grid">
+      <div class="about-visual">
+        <img class="about-portrait" src="assets/figma/portrait.png" alt="叶敏妍" loading="lazy" data-reveal>
+        <div class="about-keys" aria-hidden="true">
+          <span class="about-key"><img src="assets/figma/about-keys.png" alt=""></span>
+          <span class="about-key"><img src="assets/figma/about-keys.png" alt=""></span>
+          <span class="about-key"><img src="assets/figma/about-keys.png" alt=""></span>
+          <span class="about-key"><img src="assets/figma/about-keys.png" alt=""></span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <div class="education-copy" data-stagger>
+        <article class="timeline-entry" data-reveal><time>2024.09–至今</time><h3>上海交通大学｜设计学硕士</h3><p>相关课程：用户体验与服务价值、交互设计、人因工学与应用研究、设计计算</p></article>
+        <article class="timeline-entry" data-reveal><time>2020.9–2024.6</time><h3>江南大学｜环境设计学士</h3><p>荣誉：国家奖学金、优秀毕业生、四年专业第一（1/95）</p></article>
+        </div>
+        <div class="work-copy" id="experience" role="group" aria-label="实习经历" data-stagger>
+        <article class="timeline-entry" data-reveal><time>2026.10–至今</time><h3>阿里云｜AI体验设计</h3><p>参与 AI Native 应用构建平台秒悟（Meoo）的产品体验设计</p><img class="timeline-brand" src="assets/figma/brand-ali.svg" alt=""></article>
+        <article class="timeline-entry" data-reveal><time>2026.5–2026.09</time><h3>腾讯微信｜产品设计</h3><p>围绕微信开放平台小程序生态参与 B 端与 C 端产品设计</p><img class="timeline-brand" src="assets/figma/brand-wechat.svg" alt=""></article>
+        <article class="timeline-entry" data-reveal><time>2025.12–2026.4</time><h3>小红书｜体验设计</h3><p>参与小红书碰一碰项目的全流程体验设计</p><img class="timeline-brand" src="assets/figma/brand-red.svg" alt=""></article>
+        <article class="timeline-entry" data-reveal><time>2025.6–2025.10</time><h3>爱奇艺｜视觉设计</h3><p>参与 AI 陪伴产品「桃豆世界」图鉴设计，参与视觉风格与生成规范搭建</p><img class="timeline-brand" src="assets/figma/brand-iqiyi.svg" alt=""></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="portfolio-skills" aria-label="技能与工具">
+    <div class="portfolio-wrap">
+      <p class="section-label" data-reveal>[ 02 / skills ]</p>
+      <div class="brand-strip skill-strip skill-marquee" tabindex="0" role="region" aria-label="技能与工具，横向滚动" data-reveal>
+        <div class="brand-row"><span>Figma</span><span>Axure</span><span>Photoshop</span><span>Illustrator</span><span>Cursor</span><span>Codex</span><span>ComfyUI</span><span>Claude Code</span></div>
+        <div class="brand-row"><span>VS Code</span><span>Python</span><span>Processing</span><span>SPSS</span><span>ComfyUI</span><span>Midjourney</span><span>Claude Code</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="portfolio-projects portfolio-wrap" id="featured" aria-labelledby="selected-work">
+    <header class="section-header" data-reveal><p class="section-label green-label">[ 03 / project ]</p><h2 class="section-heading" id="selected-work">Selected work</h2></header>
+    <div id="featured-list" data-stagger></div>
+    <div class="portfolio-stats" data-stagger>
+      <article data-reveal><img src="assets/figma-refresh/stat-1.svg" alt=""><strong>4+</strong><div><h3>Product Teams</h3><p>跨团队产品实践</p></div></article>
+      <article data-reveal><img src="assets/figma-refresh/stat-2.svg" alt=""><strong>3+</strong><div><h3>Design Dimensions</h3><p>产品体验、AI 探索、设计工程</p></div></article>
+      <article data-reveal><img src="assets/figma-refresh/stat-3.svg" alt=""><strong>100%</strong><div><h3>Code Delivery</h3><p>动效代码实现</p></div></article>
+    </div>
+  </section>
+  <section class="portfolio-services" id="services" aria-labelledby="services-heading">
+    <div class="portfolio-wrap">
+      <img class="services-bg" src="assets/figma-refresh/service-bg.svg" alt="">
+      <header class="section-header" data-reveal><a class="section-label green-label" href="#contact" data-route="contact">Contact me</a><h2 class="section-heading" id="services-heading">What I Do</h2></header>
+      <div class="services-grid" data-stagger>
+        <article data-reveal><h3>Product Experience</h3><span><img src="assets/figma-refresh/service-1.png" alt=""></span></article>
+        <article data-reveal><h3>AI Native Design</h3><span><img src="assets/figma-refresh/service-2.png" alt=""></span></article>
+        <article data-reveal><h3>Design Engineering</h3><span><img src="assets/figma-refresh/service-3.svg" alt=""></span></article>
+      </div>
+    </div>
+  </section>
+</main>
+<main id="projects" class="archive" hidden>
+  <header class="archive-header"><div><span class="eyebrow">WORK / PROJECT ARCHIVE</span><h1>projects</h1></div><p><b id="archive-total"></b><small>浏览不同场景中的设计实践与视觉探索。</small></p></header>
+  <div class="archive-layout"><aside class="filters" aria-label="项目分类"><div class="filter-meta eyebrow"><span>按类别筛选</span><span id="filter-count"></span></div><div class="filters-inner" id="filters"></div></aside><section class="catalog" aria-label="项目列表"><div class="catalog-meta eyebrow"><span id="filter-label">全部项目</span><span id="project-count" aria-live="polite"></span></div><div class="cards" id="cards"></div></section></div>
+</main>
+
+<main id="case-detail" class="case-detail" aria-labelledby="case-title" hidden>
+  <div class="case-wrap">
+    <h1 id="case-title" tabindex="-1"></h1>
+    <div class="case-layout">
+      <aside class="case-info" aria-label="项目信息">
+        <dl>
+          <div><dt>设计方向</dt><dd id="case-role"></dd></div>
+          <div><dt>项目类别</dt><dd id="case-type"></dd></div>
+          <div><dt>年份</dt><dd id="case-year"></dd></div>
+        </dl>
+        <a class="portfolio-pill green-pill case-back" href="#featured" data-route="featured">返回作品 <img src="assets/figma-refresh/about-arrow.svg" alt=""></a>
+      </aside>
+      <article class="case-content">
+        <div class="case-intro"><p id="case-lead"></p><p id="case-summary"></p></div>
+        <div class="case-images" id="case-pages" aria-label="项目长图"></div>
+      </article>
+    </div>
+    <section class="case-related" aria-labelledby="case-related-title">
+      <h2 id="case-related-title">其他作品</h2>
+      <div class="case-related-grid" id="case-related" tabindex="0"></div>
+      <a class="case-all" href="#featured" data-route="featured">查看全部</a>
+    </section>
+  </div>
+</main>
+<footer class="portfolio-footer" id="contact">
+    <div class="portfolio-wrap">
+      <div class="contact-grid">
+        <img class="contact-graphic" src="assets/figma-refresh/contact-bg.svg" alt="">
+        <div class="contact-heading" data-reveal><h2><span>Let’s create a</span> <span>new chapter</span> <span>together.</span></h2><p>Make it happen, not just imagine it.</p></div>
+        <div class="contact-info" data-stagger>
+          <div class="contact-profile" data-reveal>
+            <div class="contact-avatar"><span class="contact-avatar-trail" aria-hidden="true"><i></i><i></i><i></i></span><div class="contact-avatar-photo"><img src="assets/figma-refresh/avatar.png" alt="叶敏妍"><img src="assets/figma-refresh/avatar-overlay.png" alt=""></div></div>
+            <div><h3>Ye Minyan</h3><p>UI/UX designer, developer</p><div class="contact-icons"><a href="tel:+8613758568077" aria-label="电话"><img src="assets/figma-refresh/phone.svg" alt=""></a><a href="mailto:1244475994@qq.com" aria-label="邮箱"><img src="assets/figma-refresh/email.svg" alt=""></a><a href="#contact-wechat" aria-label="微信"><img src="assets/figma-refresh/wechat.svg" alt=""></a></div></div>
+          </div>
+          <div class="contact-channels" data-reveal>
+            <p>Got an idea? Or simply <strong>something exciting to explore?</strong><br>Let’s connect and <strong>make it happen.</strong></p>
+            <a href="tel:+8613758568077"><img src="assets/figma-refresh/phone.svg" alt="电话">+86 137 5856 8077</a>
+            <span id="contact-wechat"><img src="assets/figma-refresh/wechat.svg" alt="微信">13758568077</span>
+            <a href="mailto:1244475994@qq.com"><img src="assets/figma-refresh/email.svg" alt="邮箱">1244475994@qq.com</a>
+          </div>
+          <a class="portfolio-pill green-pill contact-download" href="assets/portfolio/2.jpg" download="叶敏妍-简历.jpg" data-reveal>下载完整简历 <span class="contact-download-icon" aria-hidden="true"><img src="assets/figma-refresh/download-arrow.svg" alt=""></span></a>
+        </div>
+      </div>
+      <div class="footer-end">
+        <div class="footer-wordmark" role="img" aria-label="Yeemy Design"><span class="wordmark-static" aria-hidden="true"><img src="assets/figma-refresh/footer-wordmark-still.png" alt="" loading="lazy"></span><span class="wordmark-animated" aria-hidden="true"><img src="assets/figma-refresh/footer-wordmark.gif" alt="" loading="lazy"></span></div>
+        <span class="footer-copyright">Copyright ©<span>© 2026 Yeemy Portfolio</span></span><span>UI/UX designer</span>
+      </div>
+    </div>
+  </footer>
+
+<dialog class="viewer" id="viewer" aria-label="作品详情">
+  <div class="viewer-scroll" id="viewer-scroll">
+    <div class="viewer-layout">
+      <div class="viewer-content"><div class="pdf-paper" id="resume-pages" role="region" aria-label="简历正文"></div></div>
+    </div>
+  </div>
+  <button class="viewer-close" id="viewer-close" aria-label="关闭项目" autofocus>×</button>
+</dialog>
+<script>
+const items = [
+  ['小红书碰一碰','增长体验与营销玩法设计','本地生活','2026',3,8,'体验设计'],
+  ['微信开发者工具','小程序 AI 评测工具体验设计','开发者工具','2026',9,14,'产品体验设计'],
+  ['微信小微 Agent','智能助手交互体验设计','AI 助手','2026',15,20,'交互设计'],
+  ['爱奇艺会员中心','会员服务体验改版','会员体验','2025',21,26,'交互设计']
+];
+const pageHeights = [2110,1127,6382,9477,10155,9567,4100,900,5575,4295,13158,7158,4360,6402,6142,4112,4542,2627,6665,4155,5810,6502,6235,8055,6662,9445];
+const $ = selector => document.querySelector(selector);
+const asset = name => 'assets/' + name + '.jpg';
+const cover = index => 'assets/figma/project-' + (index + 1) + '.png';
+const categories = ['全部项目', ...new Set(items.map(item => item[2]))];
+const viewer = $('#viewer');
+const viewerScroll = $('#viewer-scroll');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activeFilter = categories[0];
+let page = 'home';
+let opener;
+let previousOverflow = '';
+
+function renderCards() {
+  const included = items.map((item, index) => ({item, index})).filter(({item}) => activeFilter === categories[0] || item[2] === activeFilter);
+  $('#filter-label').textContent = activeFilter;
+  $('#project-count').textContent = included.length + ' 个项目';
+  $('#filter-count').textContent = included.length + ' / ' + items.length;
+  $('#cards').innerHTML = included.map(({item, index}) => `
+    <button class="card" data-project="${index}">
+      <span class="card-thumb"><img src="${cover(index)}" alt=""></span>
+      <span class="card-copy"><b>${item[0]}</b><small>${item[1]}</small>
+      <span class="card-foot"><span class="card-tags"><span>${item[2]}</span><span>完整案例</span></span><span class="arrow" aria-hidden="true">↗</span></span></span>
+    </button>`).join('');
+}
+
+$('#filters').innerHTML = categories.map((category, index) => `
+  <button data-filter="${category}" aria-pressed="${index === 0}">${category}<small>${String(index === 0 ? items.length : items.filter(item => item[2] === category).length).padStart(2,'0')}</small></button>`).join('');
+$('#archive-total').textContent = 'PROJECT X ' + items.length;
+renderCards();
+
+const projectSummaries = [
+  ['面向本地生活场景，以「碰一碰」为入口设计增长体验与营销玩法，聚焦线下触点与线上活动之间的衔接。','增长体验','营销玩法'],
+  ['围绕微信小程序的 AI 评测场景，设计开发者工具体验，让评测流程与结果在同一工具中清晰呈现。','AI 评测','产品体验'],
+  ['围绕微信小微的智能助手场景，设计用户表达需求、与助手交互及查看反馈的体验。','Agent','交互设计'],
+  ['围绕会员权益与服务入口改版，梳理会员中心的信息层级，帮助用户理解权益并找到所需服务。','权益服务','信息架构']
+];
+$('#featured-list').innerHTML = items.map(([title,,type], index) => {
+  const [summary,...tags] = projectSummaries[index];
+  return `<button class="portfolio-project" data-project="${index}" data-reveal>
+    <span class="project-number"><span aria-hidden="true">/</span> ${String(index + 1).padStart(2,'0')}</span>
+    <span class="project-content"><strong>${title}</strong><span>${summary}</span>
+      <span class="project-tags">${[type,...tags].map(tag => `<small>${tag}</small>`).join('')}</span>
+    </span>
+    <span class="project-media"><img class="project-arrow" src="assets/figma/arrow.svg" alt=""><span class="project-cover-slot" data-reveal><span class="project-cover-frame"><img class="project-cover" src="${cover(index)}" alt="" loading="lazy"></span></span></span>
+  </button>`;
+}).join('');
+
+
+document.querySelectorAll('.skill-strip').forEach(brandStrip => {
+let brandDrag;
+brandStrip.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  if (brandStrip.classList.contains('marquee-ready') && !reducedMotion.matches) return;
+  brandDrag = {pointer:event.pointerId, start:event.clientX, scroll:brandStrip.scrollLeft};
+  brandStrip.classList.add('dragging');
+  brandStrip.setPointerCapture(event.pointerId);
+});
+brandStrip.addEventListener('pointermove', event => {
+  if (brandDrag?.pointer !== event.pointerId) return;
+  brandStrip.scrollLeft = brandDrag.scroll - (event.clientX - brandDrag.start);
+});
+brandStrip.addEventListener('lostpointercapture', () => {
+  brandDrag = undefined;
+  brandStrip.classList.remove('dragging');
+});
+});
+
+document.querySelectorAll('.skill-marquee').forEach(marquee => {
+  Array.from(marquee.children).forEach(row => {
+    const track = document.createElement('div');
+    track.className = 'skill-marquee-track';
+    const copy = row.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.classList.add('skill-marquee-copy');
+    row.replaceWith(track);
+    track.append(row, copy);
+  });
+  marquee.classList.add('marquee-ready');
+});
+
+function renderPages(container, first, last, title) {
+  const pages = Array.from({length:last - first + 1}, (_, offset) => {
+    const number = first + offset;
+    return `<img src="${asset('portfolio/' + number)}" width="1600" height="${pageHeights[number - 1]}" loading="${offset === 0 ? 'eager' : 'lazy'}" decoding="async" alt="${title} · 第 ${offset + 1} 部分">`;
+  });
+  container.innerHTML = pages.join('');
+}
+
+function openViewer(trigger, title) {
+  viewer.classList.remove('closing');
+  viewer.classList.add('resume-mode');
+  viewer.setAttribute('aria-label', title);
+  if (!viewer.open) {
+    opener = trigger;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    viewer.showModal();
+  }
+  viewerScroll.scrollTop = 0;
+  $('#viewer-close').focus({preventScroll:true});
+}
+
+function openProject(index) {
+  const [title, description, type, year, first, last, role] = items[index];
+  $('#case-title').textContent = title;
+  $('#case-lead').textContent = description;
+  $('#case-summary').textContent = projectSummaries[index][0];
+  $('#case-year').textContent = year;
+  $('#case-type').textContent = type;
+  $('#case-role').textContent = role;
+  renderPages($('#case-pages'), first, last, title);
+  const related = $('#case-related');
+  related.innerHTML = items.map(([name, caption, category, date], next) => next === index ? '' : `
+    <a href="#case-${next}" data-project="${next}" class="case-related-card">
+      <span class="case-related-meta">[ ${category} ] <span>${date}</span></span>
+      <strong>${name}</strong><span class="case-related-caption">${caption}</span>
+      <img src="${cover(next)}" alt="" loading="lazy">
+    </a>`).join('');
+  related.scrollLeft = 0;
+  showRoute('case-detail');
+  $('#case-title').focus({preventScroll:true});
+}
+$('#resume-open').addEventListener('click', event => {
+  renderPages($('#resume-pages'), 2, 2, '叶敏妍的简历');
+  openViewer(event.currentTarget, '叶敏妍的简历');
+});
+async function closeViewer() {
+  if (!viewer.open || viewer.classList.contains('closing')) return;
+  if (reducedMotion.matches) {
+    viewer.close();
+    return;
+  }
+  viewer.classList.add('closing');
+  await Promise.allSettled(viewerScroll.getAnimations().map(animation => animation.finished));
+  if (viewer.classList.contains('closing')) viewer.close();
+}
+$('#viewer-close').addEventListener('click', closeViewer);
+viewer.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeViewer();
+});
+viewerScroll.addEventListener('click', event => {
+  if (!event.target.closest('.viewer-content')) closeViewer();
+});
+viewer.addEventListener('close', () => {
+  viewer.classList.remove('closing');
+  document.body.style.overflow = previousOverflow;
+  opener?.focus({preventScroll:true});
+});
+
+const portfolioNav = $('.portfolio-nav');
+const darkNavSections = ['about', 'featured', 'contact'].map(id => document.getElementById(id));
+
+function updateNavigation() {
+  const marker = innerHeight * .38;
+  const navEdge = portfolioNav.getBoundingClientRect().bottom + 1;
+  const overDark = darkNavSections.some(section => {
+    if (section.hidden || section.closest('[hidden]')) return false;
+    const {top, bottom} = section.getBoundingClientRect();
+    const edge = section.id === 'contact' && location.hash === '#contact' ? navEdge + 12 : navEdge;
+    return top <= edge && bottom > edge;
+  });
+  portfolioNav.toggleAttribute('data-dark', overDark);
+  let current = page === 'home' ? 'home' : 'featured';
+  if (page === 'home') {
+    for (const route of ['about','featured','contact']) {
+      if (document.getElementById(route).getBoundingClientRect().top <= marker) current = route;
+    }
+  }
+  document.querySelectorAll('.portfolio-nav nav a').forEach(link => {
+    if (link.dataset.route === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function showRoute(route, smooth = false) {
+  const nextPage = ['projects','case-detail'].includes(route) ? route : 'home';
+  const samePage = nextPage === page;
+  page = nextPage;
+  $('#contact').hidden = page === 'projects';
+  document.querySelectorAll('main').forEach(section => { section.hidden = section.id !== page; });
+  if (page === 'projects' && !samePage && !reducedMotion.matches) {
+    $('#projects').classList.remove('entering');
+    void $('#projects').offsetWidth;
+    $('#projects').classList.add('entering');
+  }
+  const target = page === 'home' ? document.getElementById(route === 'home' ? 'top' : route) || $('#top') : document.getElementById(page);
+  target.scrollIntoView({behavior: smooth && samePage && !reducedMotion.matches ? 'smooth' : 'instant'});
+  updateNavigation();
+}
+document.addEventListener('click', event => {
+  const project = event.target.closest('[data-project]');
+  if (project) {
+    if (project.matches('a') && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    const index = Number(project.dataset.project);
+    if (location.hash !== '#case-' + index) history.pushState(null, '', '#case-' + index);
+    openProject(index);
+    return;
+  }
+  const route = event.target.closest('[data-route]');
+  if (route) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#' + route.dataset.route) history.pushState(null, '', '#' + route.dataset.route);
+    showRoute(route.dataset.route, true);
+  }
+  const filter = event.target.closest('[data-filter]');
+  if (filter) {
+    activeFilter = filter.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+    renderCards();
+  }
+});
+function readRoute() {
+  const route = location.hash.slice(1);
+  const caseRoute = /^case-([0-3])$/.exec(route);
+  if (caseRoute) {
+    openProject(Number(caseRoute[1]));
+    return;
+  }
+  showRoute(['projects','featured','about','experience','services','contact','home'].includes(route) ? route : 'home');
+}
+addEventListener('popstate', readRoute);
+addEventListener('scroll', updateNavigation, {passive:true});
+addEventListener('resize', updateNavigation);
+readRoute();
+
+document.querySelectorAll('button.portfolio-pill, a.portfolio-pill').forEach(button => {
+  if (button.closest('.portfolio-nav')) return;
+  const label = Array.from(button.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+  if (!label) return;
+  const value = label.textContent.trim();
+  if (!button.hasAttribute('aria-label')) button.setAttribute('aria-label', value);
+  const roll = document.createElement('span');
+  roll.className = 'pill-roll';
+  roll.setAttribute('aria-hidden', 'true');
+  Array.from(value).forEach((letter, index) => {
+    const window = document.createElement('span');
+    const letters = document.createElement('span');
+    letters.className = 'pill-roll-letters';
+    letters.style.setProperty('--letter-order', Math.min(index, 12));
+    for (let copy = 0; copy < 2; copy++) {
+      const character = document.createElement('span');
+      character.textContent = letter === ' ' ? '\u00a0' : letter;
+      letters.append(character);
+    }
+    window.append(letters);
+    roll.append(window);
+  });
+  label.replaceWith(roll);
+});
+
+document.querySelectorAll('.manifesto-words p').forEach(word => {
+  const canvas = document.createElement('canvas');
+  const source = document.createElement('canvas');
+  const output = canvas.getContext('2d');
+  const ink = source.getContext('2d');
+  if (!output || !ink || !('letterSpacing' in ink)) return;
+
+  const label = word.textContent;
+  canvas.className = 'manifesto-distortion';
+  canvas.setAttribute('aria-hidden', 'true');
+  word.append(canvas);
+
+  let targetStrength = 0;
+  let mousePosition;
+  let frame = 0;
+  let strength = 0;
+  let pointer = 0;
+  let center = 0;
+  let size = 0;
+  let ratio = 1;
+
+  function prepare() {
+    const style = getComputedStyle(word);
+    size = parseFloat(style.fontSize);
+    ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = source.width = Math.ceil(canvas.clientWidth * ratio);
+    canvas.height = source.height = Math.ceil(canvas.clientHeight * ratio);
+    ink.scale(ratio, ratio);
+    ink.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    ink.letterSpacing = style.letterSpacing;
+    ink.fillStyle = style.color;
+    const {fontBoundingBoxAscent, fontBoundingBoxDescent} = ink.measureText(label);
+    const baseline = (canvas.clientHeight + fontBoundingBoxAscent - fontBoundingBoxDescent) / 2;
+    ink.fillText(label, 4, baseline);
+  }
+
+  function render(time) {
+    frame = 0;
+    strength += (targetStrength - strength) * .18;
+    center += (pointer - center) * .24;
+    output.clearRect(0, 0, canvas.width, canvas.height);
+    if (!targetStrength && strength < .025) {
+      strength = 0;
+      word.classList.remove('is-distorting');
+      return;
+    }
+
+    const pixelCenter = center * ratio;
+    const radius = size * .67 * ratio;
+    const left = Math.max(0, Math.floor(pixelCenter - radius));
+    const right = Math.min(canvas.width, Math.ceil(pixelCenter + radius));
+    if (left > 0) output.drawImage(source, 0, 0, left, canvas.height, 0, 0, left, canvas.height);
+    if (right < canvas.width) {
+      const width = canvas.width - right;
+      output.drawImage(source, right, 0, width, canvas.height, right, 0, width, canvas.height);
+    }
+    for (let x = left; x < right; x++) {
+      const falloff = Math.max(0, 1 - Math.abs(x - pixelCenter) / radius) ** 1.4;
+      const wave = Math.sin(x * 1.19 + time * .035) * .57 + Math.sin(x * .27 - time * .024) * .43;
+      const shift = Math.round(wave * falloff * strength * size * .23 * ratio);
+      output.globalAlpha = 1 - falloff * strength * .36;
+      output.drawImage(source, x, 0, 1, canvas.height, x, shift, 1, canvas.height);
+    }
+    output.globalAlpha = 1;
+    word.classList.add('is-distorting');
+    frame = requestAnimationFrame(render);
+  }
+
+  function updateProximity() {
+    if (!mousePosition || reducedMotion.matches) return;
+    const {x, y} = mousePosition;
+    const bounds = word.getBoundingClientRect();
+    if (!bounds.width || bounds.bottom < 0 || bounds.top > innerHeight) {
+      targetStrength = 0;
+      return;
+    }
+    const reach = Math.min(125, Math.max(44, bounds.height * .82));
+    const dx = Math.max(bounds.left - x, 0, x - bounds.right);
+    const dy = Math.max(bounds.top - y, 0, y - bounds.bottom);
+    const distance = Math.hypot(dx, dy);
+    const depth = Math.min(x - bounds.left, bounds.right - x, y - bounds.top, bounds.bottom - y);
+    targetStrength = distance
+      ? .76 * Math.max(0, 1 - distance / reach) ** 1.25
+      : .76 + .24 * Math.min(1, depth / (bounds.height * .3));
+    if (!targetStrength) return;
+
+    pointer = Math.min(bounds.width, Math.max(0, x - bounds.left)) + 4;
+    if (frame) return;
+    center = pointer;
+    prepare();
+    frame = requestAnimationFrame(render);
+  }
+
+  function reset() {
+    mousePosition = undefined;
+    targetStrength = 0;
+    strength = 0;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    output.clearRect(0, 0, canvas.width, canvas.height);
+    word.classList.remove('is-distorting');
+  }
+
+  addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    mousePosition = {x:event.clientX, y:event.clientY};
+    updateProximity();
+  }, {passive:true});
+  addEventListener('scroll', updateProximity, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => {
+    mousePosition = undefined;
+    targetStrength = 0;
+  });
+  reducedMotion.addEventListener('change', reset);
+  addEventListener('resize', reset);
+});
+
+const heroWord = $('#identity');
+const welcomeWords = ['welcome','YEEMY','UX/UI Design'];
+const hero = $('#top');
+const heroMark = $('.hero-mark');
+const heroKeys = $('.hero-keys');
+const experience = $('#experience');
+const about = $('#about');
+let wordIndex = 0;
+let wordMotion;
+let markMotion;
+let wordTimer;
+let heroVisible = true;
+
+function scheduleWelcome() {
+  clearTimeout(wordTimer);
+  if (heroVisible && !document.hidden && !reducedMotion.matches) {
+    wordTimer = setTimeout(advanceWelcome, 2100);
+  }
+}
+
+function advanceWelcome() {
+  wordIndex = (wordIndex + 1) % welcomeWords.length;
+  heroWord.textContent = welcomeWords[wordIndex];
+  heroWord.classList.toggle('is-long', wordIndex === 2);
+  wordMotion?.cancel();
+  markMotion?.cancel();
+  if (!reducedMotion.matches) {
+    wordMotion = heroWord.animate([
+      {opacity:0,translate:'0 16px',filter:'blur(5px)'},
+      {opacity:1,translate:'0 0',filter:'blur(0)'}
+    ], {duration:380,easing:'cubic-bezier(.22,.75,.24,1)'});
+    markMotion = heroMark.animate([{rotate:'-95deg',scale:.65},{rotate:'0deg',scale:1}],
+      {duration:520,easing:'cubic-bezier(.22,.75,.24,1)'});
+  }
+  scheduleWelcome();
+}
+
+heroWord.addEventListener('click', advanceWelcome);
+document.addEventListener('visibilitychange', scheduleWelcome);
+reducedMotion.addEventListener('change', scheduleWelcome);
+hero.addEventListener('pointermove', event => {
+  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+  const bounds = hero.getBoundingClientRect();
+  heroKeys.style.setProperty('--key-x', ((event.clientX - bounds.left) / bounds.width - .5) * 20 + 'px');
+  heroKeys.style.setProperty('--key-y', ((event.clientY - bounds.top) / bounds.height - .5) * 16 + 'px');
+});
+hero.addEventListener('pointerleave', () => {
+  heroKeys.style.removeProperty('--key-x');
+  heroKeys.style.removeProperty('--key-y');
+});
+
+let aboutFrame = 0;
+function updateAboutKeys() {
+  if (aboutFrame) return;
+  aboutFrame = requestAnimationFrame(() => {
+    aboutFrame = 0;
+    const bounds = experience.getBoundingClientRect();
+    const scrolledPastIntro = about.getBoundingClientRect().top < -Math.min(120, innerHeight * .14);
+    about.classList.toggle('keys-visible', scrolledPastIntro && bounds.top < innerHeight * .96);
+  });
+}
+addEventListener('scroll', updateAboutKeys, {passive:true});
+addEventListener('resize', updateAboutKeys);
+updateAboutKeys();
+scheduleWelcome();
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    scheduleWelcome();
+  }).observe(hero);
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(({target,isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('is-revealed');
+      revealObserver.unobserve(target);
+    });
+  }, {threshold:.06});
+  document.querySelectorAll('[data-stagger]').forEach(group => {
+    Array.from(group.children).forEach((child,index) => child.style.setProperty('--reveal-delay',Math.min(index,4) * 65 + 'ms'));
+  });
+  document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
+  document.documentElement.classList.add('reveal-ready');
+}
+</script>
+</body>
+</html>
